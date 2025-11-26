@@ -22,7 +22,6 @@ namespace TAPRunnerLib
         {
             StartCMD = new CommandHandler(OnStartCommand);
             TAPRunner = new TAPRunnerControl();
-
             TAPRunner.LogReceived += OnLogReceived;
             TAPRunner.CreateUserInteractionDialog += OnCreateDialog;
             TAPRunner.ResultReceived += OnResultReceived;
@@ -41,10 +40,10 @@ namespace TAPRunnerLib
             A = "50";
             B = "49";
             DelaySecs = "3 s";
-            EnumExample = TAPRunnerInteractionPlugin.TestEnum.Choice2;
-            StringExample = "Example of string";
+            EnumExample = TAPRunnerInteractionPlugin.TestEnum.Sandy;
+            StringExample = "10000000";
             UseTimeout = true;
-            TestPlanPath = @"C:\Users\gumoreau\source\repos\TAPRunnerControl\TAPRunnerInteractionPlugin\bin\Debug\FirstTestPlan.TapPlan";
+            TestPlanPath = @"C:\Users\alexfrew\source\repos\taprunner\TAPRunnerInteractionPlugin\bin\Debug\FirstTestPlan.TapPlan";
         }
 
         private void OnResultReceived(object? sender, Result e)
@@ -75,12 +74,13 @@ namespace TAPRunnerLib
             {
                 StringLog.Clear();
                 StringResult.Clear();
-
+               
                 TAPRunner.ConnectToRunner();
                 TAPRunner.LoadTestPlan(TestPlanPath);
                 TAPRunner.LoadParameters(new List<SettingsParameters>()
+                
                 {
-                    new SettingsParameters(stepName:"Delay",               variableName:"DelaySecs",     value:DelaySecs),
+                    new SettingsParameters(stepName:"UserInteractionStep", variableName:"MyProperty",    value:DelaySecs),
                     new SettingsParameters(stepName:"UserInteractionStep", variableName:"A",             value:A),
                     new SettingsParameters(stepName:"UserInteractionStep", variableName:"B",             value:B),
                     new SettingsParameters(stepName:"UserInteractionStep", variableName:"EnumExample",   value:EnumExample),

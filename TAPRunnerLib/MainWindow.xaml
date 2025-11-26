@@ -7,6 +7,7 @@
                          xmlns:Extenders="clr-namespace:TAPRunnerLib"
         xmlns:local="clr-namespace:TAPRunnerLib"
         mc:Ignorable="d"
+        WindowState="Maximized"
         Title="TAP Runner Control" Height="1000" Width="800">
 
     <Window.Resources>
@@ -41,14 +42,14 @@
         <TextBox Grid.Row="1" Grid.Column="1"  Text="{Binding TestPlanPath, Mode=TwoWay}"></TextBox>
 
         <Label Grid.Row="2">Value for A</Label>
-        <TextBox Grid.Column="1" x:Name="txtA" Grid.Row="2" Text="{Binding A, Mode=TwoWay}"></TextBox>
+        <TextBox Grid.Column="1" x:Name="txtA" Grid.Row="2" Text="{Binding A, Mode=TwoWay}" TextChanged="txtA_TextChanged"></TextBox>
         <Label Grid.Row="3">Value for B</Label>
         <TextBox Grid.Column="1" x:Name="txtB" Grid.Row="3" Text="{Binding B, Mode=TwoWay}"></TextBox>
         <Label Grid.Row="4">Value for DelaySecs</Label>
         <TextBox Grid.Column="1" x:Name="txtDelaySecs" Grid.Row="4" Text="{Binding DelaySecs, Mode=TwoWay}"></TextBox>
         <Label Grid.Row="5">Value for EnumExample</Label>
         <ComboBox Grid.Column="1" x:Name="cmbEnumExample" Grid.Row="5" ItemsSource="{Binding EnumValues}" SelectedItem="{Binding EnumExample, Mode=TwoWay}"></ComboBox>
-        <Label Grid.Row="6">Value for StringExample</Label>
+        <Label Grid.Row="6" Content="PNA Start Frequency"/>
         <TextBox Grid.Column="1" x:Name="txtStringExample" Grid.Row="6" Text="{Binding StringExample, Mode=TwoWay}"></TextBox>
         <Label Grid.Row="7">Value for UseTimeout</Label>
         <CheckBox Grid.Column="1" x:Name="chkUseTimeout" Grid.Row="7" IsChecked="{Binding UseTimeout, Mode=TwoWay}"></CheckBox>
@@ -76,6 +77,6 @@ ItemsSource="{Binding StringResult, Mode=TwoWay}" Padding="0" Margin="5,0,0,0">
             </ListBox>
         </StackPanel>
 
-        <Button Command="{Binding StartCMD}" Grid.Column="0" Grid.ColumnSpan="2" x:Name="btnAdd" Grid.Row="10">Start</Button>
+        <Button Command="{Binding StartCMD}" Grid.Column="0" Grid.ColumnSpan="2" x:Name="btnAdd" Grid.Row="10" Click="btnAdd_Click">Start</Button>
     </Grid>
 </ui:WslMainWindow>

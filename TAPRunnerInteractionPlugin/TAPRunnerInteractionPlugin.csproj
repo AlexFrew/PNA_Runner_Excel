@@ -43,4 +43,10 @@
     <OpenTapPackageReference Include="Editor" version="9" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Reference Include="Microsoft.Office.Interop.Excel">
+      <HintPath>..\..\..\..\OneDrive - Keysight Technologies\Documents\bae-wpf-gui-master\BAE_WPF_VNA_GUI\bin\Debug\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 </Project>

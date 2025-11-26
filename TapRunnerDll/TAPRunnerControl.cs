@@ -82,10 +82,10 @@ namespace TapRunnerDll
 
                 // Start a new session based on Runner installation
                 CurrentSession = Runner.StartSession();
-
+                
                 // Connect to the session logs
                 CurrentSession.ConnectSessionLogs(LogHandler);
-
+               
                 // Connect to the session results
                 CurrentSession.ConnectSessionResults(ResultHandler, RunHandler);
 
@@ -251,6 +251,25 @@ namespace TapRunnerDll
             }
         }
 
+        public void ResumeTestPlan()
+        {
+
+            try
+            {
+                // Assuming you have a way to get the parameters for the test plan
+                List<Parameter> parameters = GetTestPlanParameters();
+                CurrentSession.RunTestPlan(parameters);
+            }
+            catch (Exception ex)
+            {
+                throw new TestPlanException("Failed to resume the test plan: " + ex.Message);
+            }
+        }
+        private List<Parameter> GetTestPlanParameters()
+        {
+            // Implement this method to retrieve the parameters for the test plan
+            return new List<Parameter>();
+        }
         #region Internal Methods
 
         private void CreateUserInput(Guid requestId)

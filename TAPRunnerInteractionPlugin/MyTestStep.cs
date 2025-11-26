@@ -5,13 +5,15 @@ using System.Security.Policy;
 using System.Collections.Generic;
 using TAPRunnerInteractionPlugin.Misc;
 using System.Xml.Linq;
+using System.Linq;
 
 namespace TAPRunnerInteractionPlugin
 {
     public enum TestEnum
     {
-        Choice1,
-        Choice2,
+        Sandy,
+        Tom,
+        John,
     }
 
     [Display("UserInteractionStep", Description: "Insert a description here", Group: "TAPRunnerInteractionPlugin")]
@@ -19,8 +21,13 @@ namespace TAPRunnerInteractionPlugin
     {
         #region Settings
 
+        [Display("VNA VISA Resource", Group: "VNA Control", Description: "Sets the VNA VISA String")]
+        public VNA VNA_SCPI { get; set; }
+
         [Display("Use Timeout", "Enabling this will make the dialog close after an amount of time.", Group: "Timeout", Order: 1)]
         public bool UseTimeout { get; set; }
+
+        public PNA_Excel Data { get; set; }
 
         [EnabledIf("UseTimeout", true)]
         [Unit("s")]
@@ -28,7 +35,11 @@ namespace TAPRunnerInteractionPlugin
         public double Timeout { get; set; }
 
         public TestEnum EnumExample { get; set; }
+
+        [Display("Start Frequency", Group: "Settings", Order: 1)]
         public string StringExample { get; set; }
+
+        public int Delay { get; set; }
 
         public int A { get; set; }
         public int B { get; set; }
@@ -41,7 +52,9 @@ namespace TAPRunnerInteractionPlugin
         {
             UseTimeout = true;
             Timeout = 60;
+            StringExample = "20000000";
             Rules.Add(() => Timeout > 0, "Timeout must > 0s.", "Timeout");
+            
             // ToDo: Set default values for properties / settings.
         }
 
@@ -59,11 +72,36 @@ namespace TAPRunnerInteractionPlugin
             Log.Info("Bool :" + UseTimeout.ToString());
             Log.Info("String : " + StringExample);
             Log.Info("double :  " + Timeout.ToString());
+            VNA_SCPI.VNA_Reset();
+            VNA_SCPI.Setup();
+            VNA_SCPI.Start_Freq(StringExample);
+            Data.Number(result);
+            Data.Operator(EnumExample.ToString());
+            string Wave_s11 = VNA_SCPI.S11();
+            string Wave_s12 = VNA_SCPI.S12();
+            string Wave_s21 = VNA_SCPI.S21();
+            string Wave_s22 = VNA_SCPI.S22();
+            Log.Info("S11 Parameters         : {0,0:0.00} ", Wave_s11);
+            Log.Info("S12 Parameters         : {0,0:0.00} ", Wave_s12);
+            Log.Info("S21 Parameters         : {0,0:0.00} ", Wave_s21);
+            Log.Info("S22 Parameters         : {0,0:0.00} ", Wave_s22);
+            
+            double[] Wave_s11s = Wave_s11.Split(',').Select(Double.Parse).ToArray();
+            Data.S11(Wave_s11s);
+            double[] Wave_s12s = Wave_s12.Split(',').Select(Double.Parse).ToArray();
+            Data.S12(Wave_s12s);
+            double[] Wave_s21s = Wave_s21.Split(',').Select(Double.Parse).ToArray();
+            Data.S21(Wave_s21s);
+            double[] Wave_s22s = Wave_s22.Split(',').Select(Double.Parse).ToArray();
+            Data.S22(Wave_s22s);
 
             try
             {
                 var timeout = UseTimeout ? TimeSpan.FromSeconds(Timeout) : TimeSpan.MaxValue;
 
+                ShowDialog("Calibration", "Short", timeout);
+                ShowDialog("Calibration", "Open", timeout);
+                ShowDialog("Calibration", "Load", timeout);
                 ShowDialog("Calibration", "Short", timeout);
                 ShowDialog("Calibration", "Open", timeout);
                 ShowDialog("Calibration", "Load", timeout);

@@ -22,13 +22,23 @@ namespace TAPRunnerLib
         public MainWindow()
         {
             InitializeComponent();
-
+            //test
             UXManager.Initialize(StandardSkinNames.Caranu);
             UXManager.ColorScheme = "Caranu Dark";
             UXManager.ToggleAmbientSkin("KioskCentered Mode", true);
 
             mainWindowVM = new MainWindowViewModel();
             this.DataContext = mainWindowVM;
+        }
+
+        private void btnAdd_Click(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void txtA_TextChanged(object sender, TextChangedEventArgs e)
+        {
+
         }
     }
 }
